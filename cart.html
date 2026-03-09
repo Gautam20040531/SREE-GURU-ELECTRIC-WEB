@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart — SREE GURU ELECTRIC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+                <div class="logo-text">
+                    <span class="logo-main">SREE GURU</span>
+                    <span class="logo-sub">ELECTRIC</span>
+                </div>
+            </a>
+            <div class="nav-search"></div>
+            <div class="nav-actions">
+                <a href="index.html" class="nav-btn"><i class="fas fa-home"></i> <span>Home</span></a>
+                <a href="cart.html" class="nav-btn cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <div class="nav-dropdown">
+                    <button class="nav-btn user-btn" id="userToggle"><i class="fas fa-user-circle"></i></button>
+                    <div class="dropdown-menu user-dropdown" id="userDropdown">
+                        <div id="loggedOutMenu">
+                            <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                            <a href="register.html"><i class="fas fa-user-plus"></i> Register</a>
+                        </div>
+                        <div id="loggedInMenu" style="display:none;">
+                            <div class="user-info-header"><i class="fas fa-user-circle"></i><span id="userName">User</span></div>
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Page -->
+    <div class="cart-page">
+        <div class="container">
+            <div class="cart-header">
+                <h1><i class="fas fa-shopping-cart" style="color:var(--primary)"></i> Shopping Cart</h1>
+                <span>0 items</span>
+            </div>
+
+            <div class="cart-layout">
+                <div class="cart-items" id="cartItems">
+                    <!-- Filled by JS -->
+                </div>
+
+                <div class="cart-summary" id="cartSummary">
+                    <h3>Order Summary</h3>
+                    <div class="summary-row">
+                        <span class="label">Subtotal</span>
+                        <span class="value" id="summarySubtotal">₹0</span>
+                    </div>
+                    <div class="summary-row discount">
+                        <span class="label">Discount</span>
+                        <span class="value" id="summaryDiscount">- ₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="label">GST (18%)</span>
+                        <span class="value" id="summaryGST">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="label">Delivery</span>
+                        <span class="value" style="color:var(--green)">FREE</span>
+                    </div>
+                    <div class="summary-total">
+                        <span class="label">Total</span>
+                        <span class="value" id="summaryTotal">₹0</span>
+                    </div>
+                    <a href="checkout.html" class="btn btn-primary btn-glow" style="width:100%; justify-content:center; margin-top:20px;">
+                        <i class="fas fa-lock"></i> Proceed to Checkout
+                    </a>
+                    <a href="index.html" class="btn btn-outline-dark" style="width:100%; justify-content:center; margin-top:10px;">
+                        <i class="fas fa-arrow-left"></i> Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/919876543210?text=Hi! I need help with my order." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Need help?</span>
+    </a>
+
+    <!-- Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCartPage();
+            updateCartCount();
+            updateAuthUI();
+            initNavbar();
+        });
+    </script>
+</body>
+</html>
